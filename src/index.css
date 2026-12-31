@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* One typeface for the whole site: serif/mono utilities resolve to the same family */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --color-maroon: #B45F52;
+  --color-cream: #F5F2ED;
+  --color-ink: #1A1A1A;
+  /* Wider site container so large screens don't leave big empty side gaps (used by every max-w-7xl wrapper) */
+  --container-7xl: 90rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-cream text-ink antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold tracking-tight;
+  }
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-md border border-white/20;
+}
+
+.section-padding {
+  @apply py-6 md:py-10 px-6 md:px-12 max-w-7xl mx-auto;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0; /* Removes default browser headers & footers (url, date, page info) */
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Hide all dashboard/portal sections */
+  body * {
+    visibility: hidden;
+  }
+  /* Show only the invoice paper sheet */
+  #printable-invoice-paper, #printable-invoice-paper * {
+    visibility: visible;
+  }
+  #printable-invoice-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 20mm 20mm !important; /* Premium document margins */
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: white !important;
+  }
+  /* Explicitly hide non-printable indicators inside printable section */
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Justified paragraphs across the public site (admin excluded).
+   :where() keeps specificity at zero so utilities like text-center still win. */
+/* Justified only on larger screens: on narrow phones it leaves big word gaps. */
+@media (min-width: 768px) {
+  :where(.site-justify) p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+}
